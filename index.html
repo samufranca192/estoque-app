@@ -148,297 +148,12 @@
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span class="text-slate-600 font-medium">Acesso Seguro • SAMU 192</span>
           </span>
-          <button type="button" onclick="exportBackupJSON()" class="text-[#0F2942] hover:underline font-semibold">
-            Restaurar / Backup
-          </button>
-        </div>
-
-        <!-- Estado de Aguardando Aprovação -->
-        <div id="auth-pending-box" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-3">
-          <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <h3 class="text-sm font-bold text-amber-900">Cadastro Aguardando Aprovação</h3>
-          <p class="text-xs text-amber-800 leading-relaxed">
-            Sua conta foi criada com sucesso, mas precisa ser liberada pelo Administrador na aba <em>Usuários & Permissões</em> antes de acessar o estoque.
-          </p>
-          <button type="button" onclick="handleLogout()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">
-            Sair / Voltar ao Login
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== APLICAÇÃO PRINCIPAL (LOGADA) ==================== -->
-  <div id="app-shell" class="hidden min-h-screen flex flex-col">
-    <!-- Cabeçalho Institucional SAMU 192 -->
-    <header class="bg-[#0F2942] text-white shadow-sm sticky top-0 z-30 no-print">
-      <div class="h-1.5 w-full bg-gradient-to-r from-[#C8102E] via-[#F59E0B] to-[#C8102E]"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-            <svg class="w-7 h-7 text-[#C8102E]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M10.5 2h3v6.5l5.63-3.25 1.5 2.6L15 11.1l5.63 3.25-1.5 2.6L13.5 13.7V20h-3v-6.3l-5.63 3.25-1.5-2.6L9 11.1 3.37 7.85l1.5-2.6L10.5 8.5V2z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-base sm:text-lg font-bold tracking-tight">Controle de Estoque Almoxarifado e Farmácia</h1>
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Sistema Ativo & Auditado
-              </span>
-            </div>
-            <p class="text-xs text-blue-200 mt-0.5">
-              Logado como: <strong id="header-user-name" class="text-white">---</strong>
-              <span id="header-user-role-badge" class="ml-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/40">---</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- Ações Rápidas + Sair -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openMovementModal('ENTRADA')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            <span>Entrada</span>
-          </button>
-          <button onclick="openMovementModal('SAIDA')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#C8102E] hover:bg-[#a80d26] text-white text-xs sm:text-sm font-semibold transition shadow-xs">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
-            <span>Saída</span>
-          </button>
-          <button id="btn-top-new-item" onclick="openItemModal()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium border border-white/20 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span>Novo Item</span>
-          </button>
-          <button onclick="handleLogout()" title="Encerrar Sessão" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/70 hover:bg-rose-900/70 text-slate-200 hover:text-white text-xs font-semibold border border-white/10 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-            <span>Sair</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Navegação por Abas -->
-      <div class="bg-[#091b2c] border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto gap-1 py-1.5 text-xs sm:text-sm">
-          <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab px-3.5 py-2 rounded-lg font-semibold transition whitespace-nowrap flex items-center gap-2 bg-white text-[#0F2942]">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-            Dashboard Executivo
-          </button>
-          <button onclick="switchTab('farmacia')" id="tab-farmacia" class="nav-tab px-3.5 py-2 rounded-lg font-medium text-blue-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-2">
-            <svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-            Farmácia (<span id="count-badge-farmacia">0</span>)
-          </button>
-          <button onclick="switchTab('almoxarifado')" id="tab-almoxarifado" class="nav-tab px-3.5 py-2 rounded-lg font-medium text-blue-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-2">
-            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            Almoxarifado (<span id="count-badge-almox">0</span>)
-          </button>
-          <button onclick="switchTab('auditoria')" id="tab-auditoria" class="nav-tab px-3.5 py-2 rounded-lg font-medium text-blue-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-2">
-            <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Auditoria & Movimentações
-          </button>
-          <button onclick="switchTab('relatorios')" id="tab-relatorios" class="nav-tab px-3.5 py-2 rounded-lg font-medium text-blue-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-2">
-            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            Relatórios & Pedido
-          </button>
-          <button onclick="switchTab('usuarios')" id="tab-usuarios" class="hidden nav-tab px-3.5 py-2 rounded-lg font-medium text-amber-200 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-2">
-            <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-            <span>Usuários & Permissões</span>
-            <span id="pending-users-badge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#C8102E] text-white">0</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Cabeçalho Exclusivo para Impressão -->
-    <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4 px-4 pt-2">
-      <div class="flex justify-between items-center">
-        <div>
-          <h1 class="text-lg font-bold uppercase text-slate-900">Controle de Estoque Almoxarifado e Farmácia — SAMU 192 (Franca - SP)</h1>
-          <p class="text-xs text-slate-600" id="print-subtitle">Relatório Oficial de Estoque • Farmácia e Almoxarifado</p>
-        </div>
-        <div class="text-right text-xs text-slate-600">
-          <p>Emitido em: <strong id="print-date"></strong></p>
-          <p>Responsável pela emissão: <strong id="print-user"></strong></p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Conteúdo Principal -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-      <!-- ==================== SEÇÃO 1: DASHBOARD EXECUTIVO ==================== -->
-      <section id="view-dashboard" class="space-y-6">
-
-        <!-- KPIs Executivos em Tempo Real -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div onclick="switchTab('relatorios', 'todos')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:border-[#0F2942]/40 transition group">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de Itens</span>
-              <span class="w-9 h-9 rounded-xl bg-slate-100 text-[#0F2942] flex items-center justify-center group-hover:bg-blue-50 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-              </span>
-            </div>
-            <div class="mt-3 flex items-baseline gap-2">
-              <span id="kpi-total" class="text-3xl font-extrabold text-[#0F2942]">0</span>
-              <span class="text-xs text-slate-500">cadastrados</span>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex justify-between text-xs text-slate-500">
-              <span>Farmácia: <strong id="kpi-total-farm" class="text-slate-700">0</strong></span>
-              <span>Almox.: <strong id="kpi-total-almox" class="text-slate-700">0</strong></span>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border border-rose-200/90 shadow-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-[#C8102E]">Zerados / Faltando</span>
-              <span class="w-9 h-9 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-              </span>
-            </div>
-            <div class="mt-3 flex items-baseline gap-2">
-              <span id="kpi-zerados" class="text-3xl font-extrabold text-[#C8102E]">0</span>
-              <span class="text-xs font-medium text-rose-600/80">saldo = 0</span>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-rose-100/70 flex justify-between text-xs text-slate-500">
-              <span>Farmácia: <strong id="kpi-zerados-farm" class="text-[#C8102E]">0</strong></span>
-              <span>Almox.: <strong id="kpi-zerados-almox" class="text-[#C8102E]">0</strong></span>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Abaixo do Mínimo</span>
-              <span class="w-9 h-9 rounded-xl bg-amber-50 text-[#F59E0B] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
-              </span>
-            </div>
-            <div class="mt-3 flex items-baseline gap-2">
-              <span id="kpi-baixos" class="text-3xl font-extrabold text-amber-600">0</span>
-              <span class="text-xs font-medium text-amber-700/80">abaixo da margem</span>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-amber-100/70 flex justify-between text-xs text-slate-500">
-              <span>Farmácia: <strong id="kpi-baixos-farm" class="text-amber-700">0</strong></span>
-              <span>Almox.: <strong id="kpi-baixos-almox" class="text-amber-700">0</strong></span>
-            </div>
-          </div>
-
-          <div onclick="switchTab('relatorios', 'normal')" class="cursor-pointer bg-white rounded-2xl p-5 border border-emerald-200/80 shadow-xs hover:border-emerald-400 transition group">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Itens Adequados</span>
-              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-100 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </span>
-            </div>
-            <div class="mt-3 flex items-baseline gap-2">
-              <span id="kpi-normais" class="text-3xl font-extrabold text-emerald-600">0</span>
-              <span class="text-xs font-medium text-emerald-700/80">dentro da margem</span>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-emerald-100/70 flex justify-between text-xs text-slate-500">
-              <span>Farmácia: <strong id="kpi-normais-farm" class="text-emerald-700">0</strong></span>
-              <span>Almox.: <strong id="kpi-normais-almox" class="text-emerald-700">0</strong></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Barra de Filtro Rápido para os Dois Painéis Críticos -->
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-[#0F2942]">Filtro dos Alertas Críticos:</span>
-            <select id="dash-status-filter" onchange="renderDashboard()" class="text-xs rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-700 font-semibold">
-              <option value="criticos">Todos Críticos (Zerados + Abaixo Mín.)</option>
-              <option value="zerado">Somente Zerados / Faltando (0)</option>
-              <option value="baixo">Somente Abaixo do Mínimo (> 0)</option>
-            </select>
-            <input type="text" id="dash-search" oninput="renderDashboard()" placeholder="Buscar medicamento ou insumo crítico..." class="text-xs rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-slate-700 w-56" />
-          </div>
-          <button onclick="switchTab('relatorios', 'pedido')" class="px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold transition">
-            Gerar Lista de Pedido Completa
-          </button>
-        </div>
-
-        <!-- DOIS PAINÉIS SEPARADOS: ALERTAS CRÍTICOS FARMÁCIA & ALMOXARIFADO -->
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-
-          <!-- Painel 1: Alertas Críticos Farmácia -->
-          <div class="bg-white rounded-2xl border border-rose-200/80 shadow-xs overflow-hidden flex flex-col">
-            <div class="px-4 py-3.5 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#C8102E]"></span>
-                <h3 class="text-sm font-bold text-[#0F2942]">Alertas Críticos: Farmácia</h3>
-              </div>
-              <span id="dash-farm-crit-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-[#C8102E] border border-rose-200">0</span>
-            </div>
-            <div class="overflow-x-auto max-h-[430px] flex-1">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  <tr>
-                    <th class="py-2.5 px-3">Medicamento (A–Z)</th>
-                    <th class="py-2.5 px-2 text-center">Atual</th>
-                    <th class="py-2.5 px-2 text-center">Mín.</th>
-                    <th class="py-2.5 px-2 text-center">Déficit</th>
-                    <th class="py-2.5 px-3 text-right no-print">Ação</th>
-                  </tr>
-                </thead>
-                <tbody id="dash-farm-tbody" class="divide-y divide-slate-100 text-xs">
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Painel 2: Alertas Críticos Almoxarifado -->
-          <div class="bg-white rounded-2xl border border-amber-200/80 shadow-xs overflow-hidden flex flex-col">
-            <div class="px-4 py-3.5 bg-amber-50/70 border-b border-amber-100 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span>
-                <h3 class="text-sm font-bold text-[#0F2942]">Alertas Críticos: Almoxarifado</h3>
-              </div>
-              <span id="dash-almox-crit-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-amber-800 border border-amber-200">0</span>
-            </div>
-            <div class="overflow-x-auto max-h-[430px] flex-1">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  <tr>
-                    <th class="py-2.5 px-3">Material / Insumo (A–Z)</th>
-                    <th class="py-2.5 px-2 text-center">Atual</th>
-                    <th class="py-2.5 px-2 text-center">Mín.</th>
-                    <th class="py-2.5 px-2 text-center">Déficit</th>
-                    <th class="py-2.5 px-3 text-right no-print">Ação</th>
-                  </tr>
-                </thead>
-                <tbody id="dash-almox-tbody" class="divide-y divide-slate-100 text-xs">
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ==================== SEÇÃO 2: FARMÁCIA / ALMOXARIFADO ==================== -->
-      <section id="view-category" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span id="cat-view-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-rose-50 text-[#C8102E] border border-rose-200">Farmácia</span>
-              <h2 id="cat-view-title" class="text-lg sm:text-xl font-bold text-[#0F2942]">Medicamentos SAMU 192</h2>
-            </div>
-            <p id="cat-view-desc" class="text-xs text-slate-500 mt-1">Ordenado alfabeticamente (A–Z).</p>
-          </div>
-
-          <!-- Botões Exclusivos do Administrador -->
-          <div id="cat-admin-controls" class="hidden flex flex-wrap items-center gap-2 no-print">
-            <button id="btn-toggle-quick-edit" onclick="toggleQuickEditMode()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-[#0F2942] text-xs font-semibold transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              <span id="quick-edit-label">Modo Inventário Rápido: OFF</span>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="resetUsersOnly()" class="text-slate-400 hover:text-[#C8102E] underline">
+              Redefinir Contas
             </button>
-            <button id="btn-save-batch-inventory" onclick="saveQuickInventoryBatch()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Salvar Alterações de Inventário (<span id="pending-inv-count">0</span>)</span>
-            </button>
-            <button onclick="openItemModal(currentCategory)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-              <span>Adicionar Item</span>
+            <button type="button" onclick="exportBackupJSON()" class="text-[#0F2942] hover:underline font-semibold">
+              Backup
             </button>
           </div>
         </div>
@@ -1248,38 +963,70 @@
     let quickEditMode = false;
     let quickEditDrafts = {};
 
+    // Armazenamento seguro com fallback em memória (evita bloqueio de localStorage em iframes/previews)
+    const memoryFallbackStorage = {};
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return memoryFallbackStorage[key] || null;
+      }
+    }
+    function safeSetStorage(key, value) {
+      memoryFallbackStorage[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {}
+    }
+    function safeRemoveStorage(key) {
+      delete memoryFallbackStorage[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
     function generateId(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
     }
 
     async function hashPassword(password) {
-      if (window.crypto && window.crypto.subtle) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode('SAMU192_SALT_' + password);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-      }
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const encoder = new TextEncoder();
+          const data = encoder.encode('SAMU192_SALT_' + password);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
       return btoa(unescape(encodeURIComponent('SAMU192_SALT_' + password)));
     }
 
     function loadUsersFromStorage() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+        return JSON.parse(safeGetStorage(STORAGE_KEYS.USERS) || '[]');
       } catch (e) {
         return [];
       }
     }
 
     function saveUsersToStorage(usersList) {
-      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersList));
+      safeSetStorage(STORAGE_KEYS.USERS, JSON.stringify(usersList));
       allUsers = [...usersList].sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
       updatePendingUsersBadge();
     }
 
+    window.resetUsersOnly = function() {
+      safeRemoveStorage(STORAGE_KEYS.USERS);
+      safeRemoveStorage(STORAGE_KEYS.SESSION);
+      allUsers = [];
+      switchAuthMode('register');
+      showToast('Contas locais redefinidas! Cadastre agora seu usuário Administrador.', 'info');
+    };
+
     function loadItemsFromStorage() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.ITEMS);
+        const raw = safeGetStorage(STORAGE_KEYS.ITEMS);
         if (raw) {
           return sortItemsAlphabetically(JSON.parse(raw));
         }
@@ -1316,20 +1063,20 @@
       });
 
       const sorted = sortItemsAlphabetically(initialItems);
-      localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(sorted));
+      safeSetStorage(STORAGE_KEYS.ITEMS, JSON.stringify(sorted));
       return sorted;
     }
 
     function saveItemsToStorage(list) {
       items = sortItemsAlphabetically(list);
-      localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+      safeSetStorage(STORAGE_KEYS.ITEMS, JSON.stringify(items));
       updateCategoryCounts();
       refreshCurrentView();
     }
 
     function loadMovsFromStorage() {
       try {
-        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.MOVS) || '[]');
+        const list = JSON.parse(safeGetStorage(STORAGE_KEYS.MOVS) || '[]');
         list.sort((a, b) => new Date(b.dataOperacao || 0).getTime() - new Date(a.dataOperacao || 0).getTime());
         return list;
       } catch (e) {
@@ -1344,7 +1091,7 @@
         ...record
       };
       movements.unshift(entry);
-      localStorage.setItem(STORAGE_KEYS.MOVS, JSON.stringify(movements));
+      safeSetStorage(STORAGE_KEYS.MOVS, JSON.stringify(movements));
       if (currentTab === 'auditoria') renderAuditLog();
     }
 
@@ -1415,7 +1162,7 @@
           throw new Error('Senha incorreta. Verifique sua senha e tente novamente.');
         }
 
-        localStorage.setItem(STORAGE_KEYS.SESSION, userFound.uid);
+        safeSetStorage(STORAGE_KEYS.SESSION, userFound.uid);
         applySessionState(userFound);
       } catch (err) {
         errBox.textContent = err.message;
@@ -1446,7 +1193,8 @@
           throw new Error('Este e-mail já está cadastrado. Acesse pela aba "Entrar no Sistema".');
         }
 
-        const isFirstUser = users.length === 0;
+        const hasActiveAdmin = users.some(u => u.role === 'ADMIN' && u.status === 'ATIVO');
+        const shouldBeAdmin = !hasActiveAdmin;
         const passHash = await hashPassword(password);
         const newUser = {
           uid: generateId('usr'),
@@ -1455,16 +1203,16 @@
           matricula,
           email,
           passwordHash: passHash,
-          role: isFirstUser ? 'ADMIN' : 'OPERADOR',
-          status: isFirstUser ? 'ATIVO' : 'PENDENTE',
+          role: shouldBeAdmin ? 'ADMIN' : 'OPERADOR',
+          status: shouldBeAdmin ? 'ATIVO' : 'PENDENTE',
           criadoEm: new Date().toISOString()
         };
 
         users.push(newUser);
         saveUsersToStorage(users);
-        localStorage.setItem(STORAGE_KEYS.SESSION, newUser.uid);
+        safeSetStorage(STORAGE_KEYS.SESSION, newUser.uid);
 
-        if (isFirstUser) {
+        if (shouldBeAdmin) {
           showToast('Conta de Administrador criada com sucesso!', 'success');
         }
         applySessionState(newUser);
@@ -1478,7 +1226,7 @@
     };
 
     window.handleLogout = function() {
-      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      safeRemoveStorage(STORAGE_KEYS.SESSION);
       currentUser = null;
       currentUserProfile = null;
       document.getElementById('app-shell').classList.add('hidden');
@@ -2405,9 +2153,9 @@
           if (!Array.isArray(data.items) || !Array.isArray(data.users)) {
             throw new Error('Arquivo de backup inválido.');
           }
-          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(data.users));
-          localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(sortItemsAlphabetically(data.items)));
-          localStorage.setItem(STORAGE_KEYS.MOVS, JSON.stringify(data.movements || []));
+          safeSetStorage(STORAGE_KEYS.USERS, JSON.stringify(data.users));
+          safeSetStorage(STORAGE_KEYS.ITEMS, JSON.stringify(sortItemsAlphabetically(data.items)));
+          safeSetStorage(STORAGE_KEYS.MOVS, JSON.stringify(data.movements || []));
           closeBackupModal();
           showToast('Backup restaurado com sucesso! Recarregando...', 'success');
           setTimeout(() => location.reload(), 900);
@@ -2443,7 +2191,7 @@
 
     // Inicialização automática da sessão ao carregar a página
     (function bootstrapApp() {
-      const savedSessionUid = localStorage.getItem(STORAGE_KEYS.SESSION);
+      const savedSessionUid = safeGetStorage(STORAGE_KEYS.SESSION);
       if (savedSessionUid) {
         const users = loadUsersFromStorage();
         const found = users.find(u => u.uid === savedSessionUid);
