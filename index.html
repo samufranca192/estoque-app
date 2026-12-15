@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAMU 192 — Controle de Estoque (Farmácia & Almoxarifado)</title>
+  <title>Controle de Estoque Almoxarifado e Farmácia — SAMU 192</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,7 +82,7 @@
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-50 text-[#C8102E] border border-rose-200 mb-1.5">
             SAMU 192 • Franca - SP
           </span>
-          <h1 class="text-xl font-extrabold text-[#0F2942]">Controle de Estoque & Auditoria</h1>
+          <h1 class="text-xl font-extrabold text-[#0F2942]">Controle de Estoque Almoxarifado e Farmácia</h1>
           <p class="text-xs text-slate-500 mt-1">Acesso restrito a servidores autorizados da Farmácia e Almoxarifado</p>
         </div>
 
@@ -160,7 +160,7 @@
           </div>
           <h3 class="text-sm font-bold text-amber-900">Cadastro Aguardando Aprovação</h3>
           <p class="text-xs text-amber-800 leading-relaxed">
-            Sua conta foi criada com sucesso, mas precisa ser liberada pelo Administrador (<strong>Bruno Marinho</strong>) na aba <em>Usuários & Permissões</em> antes de acessar o estoque.
+            Sua conta foi criada com sucesso, mas precisa ser liberada pelo Administrador na aba <em>Usuários & Permissões</em> antes de acessar o estoque.
           </p>
           <button type="button" onclick="handleLogout()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">
             Sair / Voltar ao Login
@@ -184,7 +184,7 @@
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-base sm:text-lg font-bold tracking-tight">SAMU 192 — Controle de Estoque</h1>
+              <h1 class="text-base sm:text-lg font-bold tracking-tight">Controle de Estoque Almoxarifado e Farmácia</h1>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 Sistema Ativo & Auditado
@@ -254,7 +254,7 @@
     <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4 px-4 pt-2">
       <div class="flex justify-between items-center">
         <div>
-          <h1 class="text-lg font-bold uppercase text-slate-900">SAMU 192 — Serviço de Atendimento Móvel de Urgência (Franca - SP)</h1>
+          <h1 class="text-lg font-bold uppercase text-slate-900">Controle de Estoque Almoxarifado e Farmácia — SAMU 192 (Franca - SP)</h1>
           <p class="text-xs text-slate-600" id="print-subtitle">Relatório Oficial de Estoque • Farmácia e Almoxarifado</p>
         </div>
         <div class="text-right text-xs text-slate-600">
@@ -272,7 +272,6 @@
 
         <!-- KPIs Executivos em Tempo Real -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Total Geral -->
           <div onclick="switchTab('relatorios', 'todos')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:border-[#0F2942]/40 transition group">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de Itens</span>
@@ -290,7 +289,6 @@
             </div>
           </div>
 
-          <!-- Zerados / Faltando -->
           <div class="bg-white rounded-2xl p-5 border border-rose-200/90 shadow-xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-wider text-[#C8102E]">Zerados / Faltando</span>
@@ -308,7 +306,6 @@
             </div>
           </div>
 
-          <!-- Abaixo do Mínimo -->
           <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Abaixo do Mínimo</span>
@@ -326,7 +323,6 @@
             </div>
           </div>
 
-          <!-- Estoque Adequado -->
           <div onclick="switchTab('relatorios', 'normal')" class="cursor-pointer bg-white rounded-2xl p-5 border border-emerald-200/80 shadow-xs hover:border-emerald-400 transition group">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Itens Adequados</span>
@@ -385,7 +381,6 @@
                   </tr>
                 </thead>
                 <tbody id="dash-farm-tbody" class="divide-y divide-slate-100 text-xs">
-                  <!-- Populado via JS -->
                 </tbody>
               </table>
             </div>
@@ -412,7 +407,6 @@
                   </tr>
                 </thead>
                 <tbody id="dash-almox-tbody" class="divide-y divide-slate-100 text-xs">
-                  <!-- Populado via JS -->
                 </tbody>
               </table>
             </div>
@@ -429,7 +423,7 @@
               <span id="cat-view-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-rose-50 text-[#C8102E] border border-rose-200">Farmácia</span>
               <h2 id="cat-view-title" class="text-lg sm:text-xl font-bold text-[#0F2942]">Medicamentos SAMU 192</h2>
             </div>
-            <p id="cat-view-desc" class="text-xs text-slate-500 mt-1">Sincronizado em tempo real e ordenado alfabeticamente (A–Z).</p>
+            <p id="cat-view-desc" class="text-xs text-slate-500 mt-1">Ordenado alfabeticamente (A–Z).</p>
           </div>
 
           <!-- Botões Exclusivos do Administrador -->
@@ -485,7 +479,6 @@
                 </tr>
               </thead>
               <tbody id="category-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                <!-- Populado via JS -->
               </tbody>
             </table>
           </div>
@@ -537,7 +530,6 @@
                 </tr>
               </thead>
               <tbody id="audit-tbody" class="divide-y divide-slate-100 text-xs">
-                <!-- Populado via JS -->
               </tbody>
             </table>
           </div>
@@ -619,7 +611,6 @@
                 </tr>
               </thead>
               <tbody id="report-tbody" class="divide-y divide-slate-100 text-xs">
-                <!-- Populado via JS -->
               </tbody>
             </table>
           </div>
@@ -652,7 +643,6 @@
                 </tr>
               </thead>
               <tbody id="users-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                <!-- Populado via JS -->
               </tbody>
             </table>
           </div>
@@ -663,7 +653,7 @@
 
     <footer class="bg-white border-t border-slate-200 py-3.5 px-4 sm:px-6 text-xs text-slate-500 no-print">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-        <span>SAMU 192 • Unidade Franca - SP • Gestão de Farmácia e Almoxarifado</span>
+        <span>Controle de Estoque Almoxarifado e Farmácia • SAMU 192 Franca - SP</span>
         <span id="footer-uid-info" class="font-mono text-[11px] text-slate-400"></span>
       </div>
     </footer>
@@ -679,7 +669,6 @@
       <form onsubmit="submitMovement(event)" class="p-5 space-y-4">
         <input type="hidden" id="mov-type" value="ENTRADA" />
 
-        <!-- Identificação automática e bloqueada do Responsável -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between text-xs">
           <div>
             <span class="text-slate-500">Responsável Auditoria (Automático):</span>
@@ -824,7 +813,7 @@
         <button onclick="closeBackupModal()" class="text-white/80 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <div class="p-5 space-y-4 text-xs text-slate-600">
-        <p>Como o sistema funciona de forma autônoma (sem depender de servidores externos), você pode baixar uma cópia completa (itens, saldos, usuários e auditoria) para guardar ou abrir em outro computador.</p>
+        <p>Você pode baixar uma cópia completa (itens, saldos, usuários e auditoria) para guardar ou restaurar em outro computador.</p>
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
           <div>
             <p class="font-bold text-slate-800">Exportar Arquivo de Segurança (.json)</p>
@@ -848,11 +837,8 @@
     </div>
   </div>
 
-  <!-- ==================== SCRIPT PRINCIPAL (AUTENTICAÇÃO LOCAL SHA-256 + BANCO INTEGRADO) ==================== -->
+  <!-- ==================== SCRIPT PRINCIPAL (COMPLETO & FUNCIONAL) ==================== -->
   <script>
-    // =========================================================================
-    // CHAVES DE ARMAZENAMENTO LOCAL (INDEPENDENTE DE FIREBASE)
-    // =========================================================================
     const STORAGE_KEYS = {
       USERS: 'SAMU192_FRANCA_USERS_V1',
       SESSION: 'SAMU192_FRANCA_SESSION_V1',
@@ -860,9 +846,6 @@
       MOVS: 'SAMU192_FRANCA_MOVS_V1'
     };
 
-    // =========================================================================
-    // CATÁLOGO COMPLETO PADRONIZADO (69 FARMÁCIA + 326 ALMOXARIFADO)
-    // =========================================================================
     const RAW_FARMACIA = [
       { code: "009.0001", name: "Ácido Acetilsalicílico 100 mg", unit: "CP", min: 0 },
       { code: "009.1984", name: "Ácido Tranexâmico 250 mg / 5 ml (Hemoblock / Transamin)", unit: "AMP", min: 0 },
@@ -1255,9 +1238,6 @@
       { code: "220014", name: "Vassoura Piaçava", unit: "UND", min: 0, subgroup: "Limpeza / Higiene" }
     ];
 
-    // =========================================================================
-    // ESTADO GLOBAL & PERSISTÊNCIA LOCAL
-    // =========================================================================
     let currentUser = null;
     let currentUserProfile = null;
     let items = [];
@@ -1280,7 +1260,6 @@
         const hashArray = Array.from(new Uint8Array(hashBuffer));
         return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
       }
-      // Fallback caso aberto em contexto não seguro (http://)
       return btoa(unescape(encodeURIComponent('SAMU192_SALT_' + password)));
     }
 
@@ -1306,7 +1285,6 @@
         }
       } catch (e) {}
 
-      // Primeira execução: popula automaticamente os 69 medicamentos + 326 materiais zerados
       const initialItems = [];
       RAW_FARMACIA.forEach(f => {
         initialItems.push({
@@ -1394,7 +1372,7 @@
     }
 
     // =========================================================================
-    // FLUXO DE AUTENTICAÇÃO PRÓPRIA (SEM DEPENDÊNCIA EXTERNA)
+    // FLUXO DE AUTENTICAÇÃO
     // =========================================================================
     window.switchAuthMode = function(mode) {
       const loginForm = document.getElementById('form-login');
@@ -1415,7 +1393,1054 @@
         tabLogin.className = 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
       }
     };
-// ... existing code ... -->
+
+    window.handleLogin = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const errBox = document.getElementById('auth-error-box');
+      const btn = document.getElementById('btn-login-submit');
+      errBox.classList.add('hidden');
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Autenticando...</span>';
+        const users = loadUsersFromStorage();
+        const userFound = users.find(u => u.email.toLowerCase() === email);
+        if (!userFound) {
+          throw new Error('E-mail não encontrado. Utilize a aba "Primeiro Acesso / Cadastro".');
+        }
+        const passHash = await hashPassword(password);
+        if (userFound.passwordHash !== passHash) {
+          throw new Error('Senha incorreta. Verifique sua senha e tente novamente.');
+        }
+
+        localStorage.setItem(STORAGE_KEYS.SESSION, userFound.uid);
+        applySessionState(userFound);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Acessar Estoque SAMU 192</span>';
+      }
+    };
+
+    window.handleRegister = async function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('reg-name').value.trim();
+      const cargo = document.getElementById('reg-role-title').value.trim();
+      const matricula = document.getElementById('reg-matricula').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+      const errBox = document.getElementById('auth-error-box');
+      const btn = document.getElementById('btn-reg-submit');
+      errBox.classList.add('hidden');
+
+      try {
+        btn.disabled = true;
+        btn.textContent = 'Criando conta...';
+
+        const users = loadUsersFromStorage();
+        if (users.some(u => u.email.toLowerCase() === email)) {
+          throw new Error('Este e-mail já está cadastrado. Acesse pela aba "Entrar no Sistema".');
+        }
+
+        const isFirstUser = users.length === 0;
+        const passHash = await hashPassword(password);
+        const newUser = {
+          uid: generateId('usr'),
+          nome,
+          cargo,
+          matricula,
+          email,
+          passwordHash: passHash,
+          role: isFirstUser ? 'ADMIN' : 'OPERADOR',
+          status: isFirstUser ? 'ATIVO' : 'PENDENTE',
+          criadoEm: new Date().toISOString()
+        };
+
+        users.push(newUser);
+        saveUsersToStorage(users);
+        localStorage.setItem(STORAGE_KEYS.SESSION, newUser.uid);
+
+        if (isFirstUser) {
+          showToast('Conta de Administrador criada com sucesso!', 'success');
+        }
+        applySessionState(newUser);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Criar Conta';
+      }
+    };
+
+    window.handleLogout = function() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      currentUser = null;
+      currentUserProfile = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('auth-pending-box').classList.add('hidden');
+      document.getElementById('form-login').classList.remove('hidden');
+      document.getElementById('form-register').classList.add('hidden');
+      document.getElementById('login-password').value = '';
+    };
+
+    function applySessionState(profile) {
+      currentUser = profile;
+      currentUserProfile = profile;
+      allUsers = loadUsersFromStorage().sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+      updatePendingUsersBadge();
+
+      if (profile.status !== 'ATIVO') {
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('form-login').classList.add('hidden');
+        document.getElementById('form-register').classList.add('hidden');
+        document.getElementById('auth-pending-box').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('auth-pending-box').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('header-user-name').textContent = `${profile.nome} (${profile.cargo})`;
+      const roleBadge = document.getElementById('header-user-role-badge');
+      roleBadge.textContent = profile.role === 'ADMIN' ? 'ADMINISTRADOR' : 'OPERADOR';
+      roleBadge.className = profile.role === 'ADMIN'
+        ? 'ml-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/40'
+        : 'ml-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-sky-500/20 text-sky-200 border border-sky-400/40';
+
+      document.getElementById('footer-uid-info').textContent = `ID Servidor: ${profile.uid}`;
+
+      if (isAdmin()) {
+        document.getElementById('btn-top-new-item').classList.remove('hidden');
+        document.getElementById('tab-usuarios').classList.remove('hidden');
+        document.getElementById('cat-admin-controls').classList.remove('hidden');
+      } else {
+        document.getElementById('btn-top-new-item').classList.add('hidden');
+        document.getElementById('tab-usuarios').classList.add('hidden');
+        document.getElementById('cat-admin-controls').classList.add('hidden');
+      }
+
+      items = loadItemsFromStorage();
+      movements = loadMovsFromStorage();
+      updateCategoryCounts();
+      refreshCurrentView();
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO & STATUS DOS ITENS
+    // =========================================================================
+    function getItemStatus(item) {
+      const qty = Number(item.qty) || 0;
+      const min = Number(item.min) || 0;
+      if (qty <= 0) return 'zerado';
+      if (min > 0 && qty < min) return 'baixo';
+      return 'normal';
+    }
+
+    function getStatusBadgeHTML(status) {
+      if (status === 'zerado') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-[#C8102E] border border-rose-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#C8102E]"></span>Zerado / Falta
+                </span>`;
+      }
+      if (status === 'baixo') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span>Abaixo do Mín.
+                </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Adequado
+              </span>`;
+    }
+
+    window.switchTab = function(tab, presetFilter = null) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-[#0F2942]', 'font-semibold');
+        btn.classList.add('text-blue-100', 'font-medium');
+      });
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-blue-100', 'font-medium');
+        activeBtn.classList.add('bg-white', 'text-[#0F2942]', 'font-semibold');
+      }
+
+      ['view-dashboard', 'view-category', 'view-auditoria', 'view-relatorios', 'view-usuarios'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      if (tab === 'dashboard') {
+        document.getElementById('view-dashboard').classList.remove('hidden');
+        renderDashboard();
+      } else if (tab === 'farmacia' || tab === 'almoxarifado') {
+        currentCategory = tab === 'farmacia' ? 'FARMACIA' : 'ALMOXARIFADO';
+        document.getElementById('view-category').classList.remove('hidden');
+        setupCategoryView();
+        renderCategoryTable();
+      } else if (tab === 'auditoria') {
+        document.getElementById('view-auditoria').classList.remove('hidden');
+        renderAuditLog();
+      } else if (tab === 'relatorios') {
+        document.getElementById('view-relatorios').classList.remove('hidden');
+        if (presetFilter === 'pedido') {
+          document.getElementById('rep-mode').value = 'pedido';
+          document.getElementById('rep-status').value = 'criticos';
+        } else if (presetFilter === 'normal') {
+          document.getElementById('rep-mode').value = 'geral';
+          document.getElementById('rep-status').value = 'normal';
+        } else if (presetFilter === 'todos') {
+          document.getElementById('rep-mode').value = 'geral';
+          document.getElementById('rep-status').value = 'todos';
+        }
+        renderReport();
+      } else if (tab === 'usuarios') {
+        document.getElementById('view-usuarios').classList.remove('hidden');
+        renderUsersTable();
+      }
+    };
+
+    function refreshCurrentView() {
+      if (currentTab === 'dashboard') renderDashboard();
+      else if (currentTab === 'farmacia' || currentTab === 'almoxarifado') renderCategoryTable();
+      else if (currentTab === 'auditoria') renderAuditLog();
+      else if (currentTab === 'relatorios') renderReport();
+      else if (currentTab === 'usuarios') renderUsersTable();
+    }
+
+    function updateCategoryCounts() {
+      const farmCount = items.filter(i => i.category === 'FARMACIA').length;
+      const almoxCount = items.filter(i => i.category === 'ALMOXARIFADO').length;
+      document.getElementById('count-badge-farmacia').textContent = farmCount;
+      document.getElementById('count-badge-almox').textContent = almoxCount;
+    }
+
+    // =========================================================================
+    // DASHBOARD EXECUTIVO & DOIS PAINÉIS DE ALERTAS CRÍTICOS
+    // =========================================================================
+    window.renderDashboard = function() {
+      const farmItems = items.filter(i => i.category === 'FARMACIA');
+      const almoxItems = items.filter(i => i.category === 'ALMOXARIFADO');
+
+      const farmZerados = farmItems.filter(i => getItemStatus(i) === 'zerado');
+      const farmBaixos = farmItems.filter(i => getItemStatus(i) === 'baixo');
+      const farmNormais = farmItems.filter(i => getItemStatus(i) === 'normal');
+
+      const almoxZerados = almoxItems.filter(i => getItemStatus(i) === 'zerado');
+      const almoxBaixos = almoxItems.filter(i => getItemStatus(i) === 'baixo');
+      const almoxNormais = almoxItems.filter(i => getItemStatus(i) === 'normal');
+
+      document.getElementById('kpi-total').textContent = items.length;
+      document.getElementById('kpi-total-farm').textContent = farmItems.length;
+      document.getElementById('kpi-total-almox').textContent = almoxItems.length;
+
+      document.getElementById('kpi-zerados').textContent = farmZerados.length + almoxZerados.length;
+      document.getElementById('kpi-zerados-farm').textContent = farmZerados.length;
+      document.getElementById('kpi-zerados-almox').textContent = almoxZerados.length;
+
+      document.getElementById('kpi-baixos').textContent = farmBaixos.length + almoxBaixos.length;
+      document.getElementById('kpi-baixos-farm').textContent = farmBaixos.length;
+      document.getElementById('kpi-baixos-almox').textContent = almoxBaixos.length;
+
+      document.getElementById('kpi-normais').textContent = farmNormais.length + almoxNormais.length;
+      document.getElementById('kpi-normais-farm').textContent = farmNormais.length;
+      document.getElementById('kpi-normais-almox').textContent = almoxNormais.length;
+
+      const statusFilter = document.getElementById('dash-status-filter').value;
+      const searchFilter = document.getElementById('dash-search').value.trim().toLowerCase();
+
+      function filterCritical(list) {
+        return list.filter(item => {
+          const st = getItemStatus(item);
+          if (statusFilter === 'criticos' && st === 'normal') return false;
+          if (statusFilter === 'zerado' && st !== 'zerado') return false;
+          if (statusFilter === 'baixo' && st !== 'baixo') return false;
+          if (searchFilter && !item.name.toLowerCase().includes(searchFilter) && !(item.code || '').toLowerCase().includes(searchFilter)) return false;
+          return true;
+        });
+      }
+
+      const critFarm = filterCritical(farmItems);
+      const critAlmox = filterCritical(almoxItems);
+
+      document.getElementById('dash-farm-crit-count').textContent = critFarm.length;
+      document.getElementById('dash-almox-crit-count').textContent = critAlmox.length;
+
+      renderCriticalRows('dash-farm-tbody', critFarm);
+      renderCriticalRows('dash-almox-tbody', critAlmox);
+    };
+
+    function renderCriticalRows(tbodyId, list) {
+      const tbody = document.getElementById(tbodyId);
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Nenhum item crítico encontrado neste filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => {
+        const st = getItemStatus(item);
+        const deficit = item.min > item.qty ? (item.min - item.qty) : (item.qty === 0 ? 1 : 0);
+        const rowBg = st === 'zerado' ? 'bg-rose-50/35 hover:bg-rose-50/70' : 'bg-amber-50/35 hover:bg-amber-50/70';
+        return `
+          <tr class="${rowBg} transition">
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-slate-800 leading-snug">${escapeHTML(item.name)}</div>
+              <div class="text-[10px] text-slate-400 font-mono">${item.code ? 'Cód: ' + escapeHTML(item.code) + ' • ' : ''}${escapeHTML(item.unit)}</div>
+            </td>
+            <td class="py-2.5 px-2 text-center font-extrabold ${st === 'zerado' ? 'text-[#C8102E]' : 'text-amber-700'}">${item.qty}</td>
+            <td class="py-2.5 px-2 text-center font-medium text-slate-600">${item.min}</td>
+            <td class="py-2.5 px-2 text-center">
+              <span class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 font-bold text-slate-700 text-[11px]">+${deficit}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right no-print">
+              <button onclick="openMovementModal('ENTRADA', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition">
+                + Repor
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TABELA DE CATEGORIA (FARMÁCIA & ALMOXARIFADO) + INVENTÁRIO RÁPIDO
+    // =========================================================================
+    function setupCategoryView() {
+      const badge = document.getElementById('cat-view-badge');
+      const title = document.getElementById('cat-view-title');
+      if (currentCategory === 'FARMACIA') {
+        badge.textContent = 'Farmácia';
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-rose-50 text-[#C8102E] border border-rose-200';
+        title.textContent = 'Medicamentos SAMU 192';
+      } else {
+        badge.textContent = 'Almoxarifado';
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-amber-50 text-amber-800 border border-amber-200';
+        title.textContent = 'Materiais e Insumos de Almoxarifado';
+      }
+
+      const subSelect = document.getElementById('cat-sub-filter');
+      const subgroups = [...new Set(items.filter(i => i.category === currentCategory).map(i => i.subgroup).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      subSelect.innerHTML = `<option value="todos">Todos os Subgrupos (${subgroups.length})</option>` +
+        subgroups.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+    }
+
+    window.toggleQuickEditMode = function() {
+      if (!isAdmin()) return;
+      quickEditMode = !quickEditMode;
+      quickEditDrafts = {};
+      const label = document.getElementById('quick-edit-label');
+      const btn = document.getElementById('btn-toggle-quick-edit');
+      const saveBtn = document.getElementById('btn-save-batch-inventory');
+
+      if (quickEditMode) {
+        label.textContent = 'Modo Inventário Rápido: ON';
+        btn.classList.remove('bg-blue-50/70', 'text-[#0F2942]');
+        btn.classList.add('bg-[#0F2942]', 'text-white');
+        saveBtn.classList.remove('hidden');
+        updatePendingInvCount();
+      } else {
+        label.textContent = 'Modo Inventário Rápido: OFF';
+        btn.classList.add('bg-blue-50/70', 'text-[#0F2942]');
+        btn.classList.remove('bg-[#0F2942]', 'text-white');
+        saveBtn.classList.add('hidden');
+      }
+      renderCategoryTable();
+    };
+
+    window.onQuickDraftChange = function(itemId, field, rawVal) {
+      const val = Math.max(0, parseInt(rawVal, 10) || 0);
+      const orig = items.find(i => i.id === itemId);
+      if (!orig) return;
+      if (!quickEditDrafts[itemId]) {
+        quickEditDrafts[itemId] = { qty: orig.qty, min: orig.min };
+      }
+      quickEditDrafts[itemId][field] = val;
+      if (quickEditDrafts[itemId].qty === orig.qty && quickEditDrafts[itemId].min === orig.min) {
+        delete quickEditDrafts[itemId];
+      }
+      updatePendingInvCount();
+    };
+
+    function updatePendingInvCount() {
+      document.getElementById('pending-inv-count').textContent = Object.keys(quickEditDrafts).length;
+    }
+
+    window.saveQuickInventoryBatch = function() {
+      if (!isAdmin()) return;
+      const ids = Object.keys(quickEditDrafts);
+      if (ids.length === 0) {
+        showToast('Nenhuma alteração pendente no inventário.', 'info');
+        return;
+      }
+
+      const updatedList = [...items];
+      ids.forEach(id => {
+        const idx = updatedList.findIndex(i => i.id === id);
+        if (idx === -1) return;
+        const orig = updatedList[idx];
+        const draft = quickEditDrafts[id];
+        updatedList[idx] = { ...orig, qty: draft.qty, min: draft.min };
+
+        appendAuditRecord({
+          type: 'INVENTARIO',
+          category: orig.category,
+          itemId: orig.id,
+          itemName: orig.name,
+          qty: Math.abs(draft.qty - orig.qty),
+          prevBalance: orig.qty,
+          newBalance: draft.qty,
+          obs: `Inventário Rápido (Mínimo: ${orig.min} → ${draft.min})`,
+          usuarioNome: currentUserProfile.nome,
+          usuarioCargo: currentUserProfile.cargo,
+          usuarioUid: currentUser.uid
+        });
+      });
+
+      quickEditDrafts = {};
+      saveItemsToStorage(updatedList);
+      toggleQuickEditMode();
+      showToast(`${ids.length} item(ns) atualizados e auditados!`, 'success');
+    };
+
+    window.renderCategoryTable = function() {
+      const search = document.getElementById('cat-search').value.trim().toLowerCase();
+      const subFilter = document.getElementById('cat-sub-filter').value;
+      const statusFilter = document.getElementById('cat-status-filter').value;
+
+      const filtered = items.filter(item => {
+        if (item.category !== currentCategory) return false;
+        if (subFilter !== 'todos' && item.subgroup !== subFilter) return false;
+        const st = getItemStatus(item);
+        if (statusFilter !== 'todos' && st !== statusFilter) return false;
+        if (search) {
+          const hay = `${item.name} ${item.code || ''} ${item.subgroup || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('category-tbody');
+      document.getElementById('cat-footer-count').textContent = `Exibindo ${filtered.length} item(ns) em ordem alfabética`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Nenhum item encontrado com os filtros atuais.</td></tr>`;
+        return;
+      }
+
+      const adminUser = isAdmin();
+
+      tbody.innerHTML = filtered.map(item => {
+        const st = getItemStatus(item);
+        const draft = quickEditDrafts[item.id];
+        const displayQty = draft ? draft.qty : item.qty;
+        const displayMin = draft ? draft.min : item.min;
+
+        const qtyCell = (quickEditMode && adminUser)
+          ? `<input type="number" min="0" value="${displayQty}" onchange="onQuickDraftChange('${item.id}', 'qty', this.value)" class="w-20 text-center text-xs font-bold rounded-lg border border-blue-300 bg-blue-50/40 px-2 py-1 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F2942]" />`
+          : `<span class="font-extrabold ${st === 'zerado' ? 'text-[#C8102E]' : st === 'baixo' ? 'text-amber-700' : 'text-slate-800'}">${item.qty}</span>`;
+
+        const minCell = (quickEditMode && adminUser)
+          ? `<input type="number" min="0" value="${displayMin}" onchange="onQuickDraftChange('${item.id}', 'min', this.value)" class="w-20 text-center text-xs font-semibold rounded-lg border border-slate-300 bg-white px-2 py-1 text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0F2942]" />`
+          : `<span class="font-medium text-slate-600">${item.min}</span>`;
+
+        const adminActions = adminUser ? `
+          <button onclick="openItemModal('${item.category}', '${item.id}')" title="Editar Item" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          </button>
+          <button onclick="confirmDeleteItem('${item.id}')" title="Excluir Item" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#C8102E] transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        ` : '';
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-2.5 px-4 font-mono text-xs text-slate-500">${escapeHTML(item.code || '—')}</td>
+            <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHTML(item.name)}</td>
+            <td class="py-2.5 px-4 hidden md:table-cell text-xs text-slate-500">${escapeHTML(item.subgroup || 'Geral')}</td>
+            <td class="py-2.5 px-4 text-center text-xs font-semibold text-slate-600">${escapeHTML(item.unit)}</td>
+            <td class="py-2.5 px-4 text-center">${qtyCell}</td>
+            <td class="py-2.5 px-4 text-center">${minCell}</td>
+            <td class="py-2.5 px-4">${getStatusBadgeHTML(st)}</td>
+            <td class="py-2.5 px-4 text-right no-print">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="openMovementModal('ENTRADA', '${item.id}')" title="Registrar Entrada" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs transition">+Ent</button>
+                <button onclick="openMovementModal('SAIDA', '${item.id}')" title="Registrar Saída" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs transition">-Saí</button>
+                ${adminActions}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    // =========================================================================
+    // MOVIMENTAÇÕES (ENTRADA / SAÍDA) COM AUDITORIA AUTOMÁTICA
+    // =========================================================================
+    window.openMovementModal = function(type, preselectedItemId = null) {
+      document.getElementById('mov-type').value = type;
+      document.getElementById('mov-error-msg').classList.add('hidden');
+      document.getElementById('mov-qty').value = '';
+      document.getElementById('mov-lote').value = '';
+      document.getElementById('mov-validade').value = '';
+      document.getElementById('mov-obs').value = '';
+      document.getElementById('mov-item-search').value = '';
+      document.getElementById('mov-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('mov-locked-user').textContent = `${currentUserProfile.nome} (${currentUserProfile.cargo})`;
+
+      const header = document.getElementById('mov-modal-header');
+      const title = document.getElementById('mov-modal-title');
+      const submitBtn = document.getElementById('mov-submit-btn');
+
+      if (type === 'ENTRADA') {
+        header.className = 'px-5 py-4 bg-emerald-600 text-white flex justify-between items-center';
+        title.textContent = 'Registrar Entrada de Produto (+)';
+        submitBtn.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold';
+      } else {
+        header.className = 'px-5 py-4 bg-[#C8102E] text-white flex justify-between items-center';
+        title.textContent = 'Registrar Saída de Produto (−)';
+        submitBtn.className = 'px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#a80d26] text-white text-xs font-semibold';
+      }
+
+      if (preselectedItemId) {
+        const item = items.find(i => i.id === preselectedItemId);
+        document.getElementById('mov-category').value = item ? item.category : 'todas';
+      } else {
+        document.getElementById('mov-category').value = 'todas';
+      }
+
+      populateMovementItems(preselectedItemId);
+      const modal = document.getElementById('modal-movement');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeMovementModal = function() {
+      const modal = document.getElementById('modal-movement');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.populateMovementItems = function(preselectedItemId = null) {
+      const cat = document.getElementById('mov-category').value;
+      const search = document.getElementById('mov-item-search').value.trim().toLowerCase();
+      const select = document.getElementById('mov-item-select');
+
+      const filtered = items.filter(i => {
+        if (cat !== 'todas' && i.category !== cat) return false;
+        if (search && !i.name.toLowerCase().includes(search) && !(i.code || '').toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      select.innerHTML = filtered.map(i => {
+        const tag = i.category === 'FARMACIA' ? '[FARM]' : '[ALMOX]';
+        return `<option value="${i.id}" ${i.id === preselectedItemId ? 'selected' : ''}>${tag} ${escapeHTML(i.name)} (${i.unit}) — Saldo: ${i.qty}</option>`;
+      }).join('');
+
+      updateMovementSelectedInfo();
+    };
+
+    window.updateMovementSelectedInfo = function() {
+      const id = document.getElementById('mov-item-select').value;
+      const item = items.find(i => i.id === id);
+      const el = document.getElementById('mov-selected-balance');
+      if (item) {
+        el.textContent = `Saldo atual: ${item.qty} ${item.unit} | Estoque mínimo: ${item.min} ${item.unit}`;
+      } else {
+        el.textContent = 'Nenhum item selecionado.';
+      }
+    };
+
+    window.submitMovement = function(e) {
+      e.preventDefault();
+      const type = document.getElementById('mov-type').value;
+      const itemId = document.getElementById('mov-item-select').value;
+      const qty = parseInt(document.getElementById('mov-qty').value, 10);
+      const opDate = document.getElementById('mov-date').value;
+      const lote = document.getElementById('mov-lote').value.trim();
+      const validade = document.getElementById('mov-validade').value;
+      const obs = document.getElementById('mov-obs').value.trim();
+      const errBox = document.getElementById('mov-error-msg');
+      errBox.classList.add('hidden');
+
+      const idx = items.findIndex(i => i.id === itemId);
+      if (idx === -1 || isNaN(qty) || qty <= 0) {
+        errBox.textContent = 'Selecione um item válido e informe uma quantidade maior que zero.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const item = items[idx];
+      if (type === 'SAIDA' && qty > item.qty) {
+        errBox.textContent = `Saldo insuficiente para saída! Saldo atual: ${item.qty} ${item.unit}.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const prevBalance = item.qty;
+      const newBalance = type === 'ENTRADA' ? prevBalance + qty : prevBalance - qty;
+      const updatedItems = [...items];
+      updatedItems[idx] = {
+        ...item,
+        qty: newBalance,
+        lote: lote || item.lote || '',
+        validade: validade || item.validade || ''
+      };
+
+      const obsFull = [obs, lote ? `Lote: ${lote}` : '', validade ? `Val: ${validade}` : '', opDate ? `Data Ref: ${opDate}` : ''].filter(Boolean).join(' | ');
+
+      appendAuditRecord({
+        type,
+        category: item.category,
+        itemId: item.id,
+        itemName: item.name,
+        qty,
+        prevBalance,
+        newBalance,
+        obs: obsFull || 'Movimentação padrão',
+        usuarioNome: currentUserProfile.nome,
+        usuarioCargo: currentUserProfile.cargo,
+        usuarioUid: currentUser.uid
+      });
+
+      saveItemsToStorage(updatedItems);
+      closeMovementModal();
+      showToast(`${type === 'ENTRADA' ? 'Entrada' : 'Saída'} de ${qty} ${item.unit} registrada por ${currentUserProfile.nome}!`, 'success');
+    };
+
+    // =========================================================================
+    // CADASTRO / EDIÇÃO / EXCLUSÃO DE ITENS (EXCLUSIVO ADMIN)
+    // =========================================================================
+    window.openItemModal = function(defaultCat = 'FARMACIA', editId = null) {
+      if (!isAdmin()) {
+        showToast('Apenas o Administrador pode cadastrar ou editar itens.', 'error');
+        return;
+      }
+      document.getElementById('item-edit-id').value = editId || '';
+      const title = document.getElementById('item-modal-title');
+
+      if (editId) {
+        const item = items.find(i => i.id === editId);
+        if (!item) return;
+        title.textContent = 'Editar Item do Catálogo';
+        document.getElementById('item-category').value = item.category;
+        document.getElementById('item-subgroup').value = item.subgroup || '';
+        document.getElementById('item-name').value = item.name;
+        document.getElementById('item-code').value = item.code || '';
+        document.getElementById('item-unit').value = item.unit || 'UND';
+        document.getElementById('item-qty').value = item.qty;
+        document.getElementById('item-min').value = item.min;
+      } else {
+        title.textContent = 'Cadastrar Novo Item (Ordenação A–Z)';
+        document.getElementById('item-category').value = defaultCat;
+        document.getElementById('item-subgroup').value = defaultCat === 'FARMACIA' ? 'Medicamentos' : 'Insumos Gerais';
+        document.getElementById('item-name').value = '';
+        document.getElementById('item-code').value = '';
+        document.getElementById('item-unit').value = defaultCat === 'FARMACIA' ? 'AMP' : 'PÇA';
+        document.getElementById('item-qty').value = 0;
+        document.getElementById('item-min').value = 0;
+      }
+
+      const modal = document.getElementById('modal-item');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeItemModal = function() {
+      const modal = document.getElementById('modal-item');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.submitItemForm = function(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+
+      const editId = document.getElementById('item-edit-id').value;
+      const category = document.getElementById('item-category').value;
+      const subgroup = document.getElementById('item-subgroup').value.trim() || (category === 'FARMACIA' ? 'Medicamentos' : 'Insumos Gerais');
+      const name = document.getElementById('item-name').value.trim();
+      const code = document.getElementById('item-code').value.trim();
+      const unit = document.getElementById('item-unit').value.trim().toUpperCase() || 'UND';
+      const qty = Math.max(0, parseInt(document.getElementById('item-qty').value, 10) || 0);
+      const min = Math.max(0, parseInt(document.getElementById('item-min').value, 10) || 0);
+
+      const updatedList = [...items];
+
+      if (editId) {
+        const idx = updatedList.findIndex(i => i.id === editId);
+        if (idx === -1) return;
+        const orig = updatedList[idx];
+        updatedList[idx] = { ...orig, category, subgroup, name, code, unit, qty, min };
+
+        appendAuditRecord({
+          type: 'EDICAO',
+          category,
+          itemId: editId,
+          itemName: name,
+          qty: Math.abs(qty - orig.qty),
+          prevBalance: orig.qty,
+          newBalance: qty,
+          obs: `Edição de cadastro (Mínimo: ${min})`,
+          usuarioNome: currentUserProfile.nome,
+          usuarioCargo: currentUserProfile.cargo,
+          usuarioUid: currentUser.uid
+        });
+        showToast('Item atualizado e reordenado alfabeticamente!', 'success');
+      } else {
+        const newId = generateId(category === 'FARMACIA' ? 'farm' : 'almox');
+        updatedList.push({
+          id: newId,
+          code,
+          name,
+          category,
+          subgroup,
+          unit,
+          qty,
+          min,
+          lote: '',
+          validade: ''
+        });
+
+        appendAuditRecord({
+          type: 'CADASTRO',
+          category,
+          itemId: newId,
+          itemName: name,
+          qty,
+          prevBalance: 0,
+          newBalance: qty,
+          obs: `Novo item cadastrado (Mínimo: ${min})`,
+          usuarioNome: currentUserProfile.nome,
+          usuarioCargo: currentUserProfile.cargo,
+          usuarioUid: currentUser.uid
+        });
+        showToast(`"${name}" adicionado em ordem alfabética!`, 'success');
+      }
+
+      saveItemsToStorage(updatedList);
+      closeItemModal();
+    };
+
+    window.confirmDeleteItem = function(itemId) {
+      if (!isAdmin()) return;
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('confirm-title').textContent = 'Remover Item do Estoque';
+      document.getElementById('confirm-message').textContent = `Deseja excluir permanentemente "${item.name}"? Esta ação ficará registrada no log de auditoria.`;
+      const actionBtn = document.getElementById('confirm-action-btn');
+      actionBtn.onclick = () => {
+        const updatedList = items.filter(i => i.id !== itemId);
+        appendAuditRecord({
+          type: 'EDICAO',
+          category: item.category,
+          itemId: item.id,
+          itemName: item.name,
+          qty: item.qty,
+          prevBalance: item.qty,
+          newBalance: 0,
+          obs: 'Item excluído do catálogo pelo Administrador',
+          usuarioNome: currentUserProfile.nome,
+          usuarioCargo: currentUserProfile.cargo,
+          usuarioUid: currentUser.uid
+        });
+        saveItemsToStorage(updatedList);
+        closeConfirmModal();
+        showToast('Item removido do catálogo.', 'info');
+      };
+
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeConfirmModal = function() {
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // =========================================================================
+    // AUDITORIA, RELATÓRIOS, USUÁRIOS & BACKUP
+    // =========================================================================
+    window.renderAuditLog = function() {
+      const typeFilter = document.getElementById('audit-type-filter').value;
+      const catFilter = document.getElementById('audit-cat-filter').value;
+      const search = document.getElementById('audit-search').value.trim().toLowerCase();
+
+      const filtered = movements.filter(m => {
+        if (typeFilter !== 'todos' && m.type !== typeFilter) return false;
+        if (catFilter !== 'todas' && m.category !== catFilter) return false;
+        if (search) {
+          const hay = `${m.usuarioNome || ''} ${m.itemName || ''} ${m.obs || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('audit-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Nenhum registro de auditoria encontrado.</td></tr>`;
+        return;
+      }
+
+      const typeBadges = {
+        ENTRADA: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        SAIDA: 'bg-rose-50 text-[#C8102E] border-rose-200',
+        INVENTARIO: 'bg-blue-50 text-[#0F2942] border-blue-200',
+        CADASTRO: 'bg-amber-50 text-amber-800 border-amber-200',
+        EDICAO: 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+
+      tbody.innerHTML = filtered.map(m => {
+        const dt = new Date(m.dataOperacao);
+        const dtStr = isNaN(dt.getTime()) ? '—' : dt.toLocaleString('pt-BR');
+        const badgeCls = typeBadges[m.type] || typeBadges.EDICAO;
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">${dtStr}</td>
+            <td class="py-2.5 px-4">
+              <div class="font-semibold text-slate-800">${escapeHTML(m.usuarioNome || 'Sistema')}</div>
+              <div class="text-[10px] text-slate-400">${escapeHTML(m.usuarioCargo || '')}</div>
+            </td>
+            <td class="py-2.5 px-4">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${badgeCls}">${escapeHTML(m.type)}</span>
+            </td>
+            <td class="py-2.5 px-4 text-[11px] font-semibold text-slate-600">${m.category === 'FARMACIA' ? 'Farmácia' : 'Almoxarifado'}</td>
+            <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHTML(m.itemName)}</td>
+            <td class="py-2.5 px-4 text-center font-bold text-slate-700">${m.qty}</td>
+            <td class="py-2.5 px-4 text-center font-mono text-xs">${m.prevBalance} → <strong>${m.newBalance}</strong></td>
+            <td class="py-2.5 px-4 text-slate-500">${escapeHTML(m.obs || '—')}</td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    window.renderReport = function() {
+      const mode = document.getElementById('rep-mode').value;
+      const cat = document.getElementById('rep-cat').value;
+      let status = document.getElementById('rep-status').value;
+      const search = document.getElementById('rep-search').value.trim().toLowerCase();
+
+      if (mode === 'pedido' && status === 'todos') {
+        status = 'criticos';
+        document.getElementById('rep-status').value = 'criticos';
+      }
+
+      const filtered = items.filter(item => {
+        if (cat !== 'todas' && item.category !== cat) return false;
+        const st = getItemStatus(item);
+        if (status === 'criticos' && st === 'normal') return false;
+        if (status !== 'todos' && status !== 'criticos' && st !== status) return false;
+        if (search && !item.name.toLowerCase().includes(search) && !(item.code || '').toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      document.getElementById('rep-header-title').textContent = mode === 'pedido'
+        ? 'Lista Oficial de Pedido / Reposição — SAMU 192'
+        : 'Relatório Completo de Estoque por Item — SAMU 192';
+      document.getElementById('rep-summary-badge').textContent = `${filtered.length} item(ns)`;
+
+      const tbody = document.getElementById('report-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Nenhum item encontrado para este relatório.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const st = getItemStatus(item);
+        const sugPedido = item.min > item.qty ? (item.min - item.qty) : (item.qty === 0 ? 1 : 0);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-4 text-[11px] font-semibold text-slate-600">${item.category === 'FARMACIA' ? 'Farmácia' : 'Almoxarifado'}</td>
+            <td class="py-2 px-4 font-mono text-[11px] text-slate-500">${escapeHTML(item.code || '—')}</td>
+            <td class="py-2 px-4 font-semibold text-slate-800">${escapeHTML(item.name)}</td>
+            <td class="py-2 px-4 text-center text-slate-600">${escapeHTML(item.unit)}</td>
+            <td class="py-2 px-4 text-center font-bold ${st === 'zerado' ? 'text-[#C8102E]' : 'text-slate-800'}">${item.qty}</td>
+            <td class="py-2 px-4 text-center text-slate-600">${item.min}</td>
+            <td class="py-2 px-4 text-center font-bold text-[#0F2942]">${sugPedido > 0 ? '+' + sugPedido : '—'}</td>
+            <td class="py-2 px-4">${getStatusBadgeHTML(st)}</td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    window.printReport = function() {
+      document.getElementById('print-date').textContent = new Date().toLocaleString('pt-BR');
+      document.getElementById('print-user').textContent = currentUserProfile ? `${currentUserProfile.nome} (${currentUserProfile.cargo})` : 'SAMU 192';
+      window.print();
+    };
+
+    window.exportCSV = function() {
+      const cat = document.getElementById('rep-cat').value;
+      const status = document.getElementById('rep-status').value;
+      const filtered = items.filter(item => {
+        if (cat !== 'todas' && item.category !== cat) return false;
+        const st = getItemStatus(item);
+        if (status === 'criticos' && st === 'normal') return false;
+        if (status !== 'todos' && status !== 'criticos' && st !== status) return false;
+        return true;
+      });
+
+      const header = ['Categoria', 'Codigo', 'Item', 'Subgrupo', 'Unidade', 'Saldo Atual', 'Estoque Minimo', 'Sugestao Pedido', 'Situacao'];
+      const rows = filtered.map(i => {
+        const st = getItemStatus(i);
+        const sug = i.min > i.qty ? (i.min - i.qty) : (i.qty === 0 ? 1 : 0);
+        return [
+          i.category,
+          i.code || '',
+          `"${(i.name || '').replace(/"/g, '""')}"`,
+          `"${(i.subgroup || '').replace(/"/g, '""')}"`,
+          i.unit,
+          i.qty,
+          i.min,
+          sug,
+          st.toUpperCase()
+        ].join(';');
+      });
+
+      const csvContent = '\uFEFF' + [header.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Relatorio_Estoque_SAMU192_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Planilha CSV exportada com sucesso!', 'success');
+    };
+
+    window.renderUsersTable = function() {
+      if (!isAdmin()) return;
+      const tbody = document.getElementById('users-tbody');
+      tbody.innerHTML = allUsers.map(u => {
+        const isSelf = u.uid === currentUser.uid;
+        const statusBadge = u.status === 'ATIVO'
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Ativo</span>`
+          : u.status === 'PENDENTE'
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Aguardando Aprovação</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-[#C8102E] border border-rose-200">Bloqueado</span>`;
+
+        const controls = isSelf ? `<span class="text-xs text-slate-400 italic">Sua conta (Admin Principal)</span>` : `
+          <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
+            ${u.status !== 'ATIVO' ? `<button onclick="updateUserAccess('${u.uid}', 'ATIVO', '${u.role}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Aprovar</button>` : ''}
+            ${u.status === 'ATIVO' ? `<button onclick="updateUserAccess('${u.uid}', 'BLOQUEADO', '${u.role}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#C8102E] text-xs font-semibold">Bloquear</button>` : ''}
+            <button onclick="updateUserAccess('${u.uid}', '${u.status}', '${u.role === 'ADMIN' ? 'OPERADOR' : 'ADMIN'}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+              Tornar ${u.role === 'ADMIN' ? 'Operador' : 'Admin'}
+            </button>
+          </div>
+        `;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-semibold text-slate-800">${escapeHTML(u.nome)}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">${escapeHTML(u.cargo)} ${u.matricula ? '• Mat. ' + escapeHTML(u.matricula) : ''}</td>
+            <td class="py-3 px-4 text-xs font-mono text-slate-500">${escapeHTML(u.email)}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${u.role === 'ADMIN' ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700'}">${u.role}</span></td>
+            <td class="py-3 px-4">${statusBadge}</td>
+            <td class="py-3 px-4 text-right">${controls}</td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    window.updateUserAccess = function(targetUid, newStatus, newRole) {
+      if (!isAdmin()) return;
+      const users = loadUsersFromStorage();
+      const idx = users.findIndex(u => u.uid === targetUid);
+      if (idx === -1) return;
+      users[idx].status = newStatus;
+      users[idx].role = newRole;
+      saveUsersToStorage(users);
+      renderUsersTable();
+      showToast(`Permissões de ${users[idx].nome} atualizadas!`, 'success');
+    };
+
+    window.exportBackupJSON = function() {
+      const modal = document.getElementById('modal-backup');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeBackupModal = function() {
+      const modal = document.getElementById('modal-backup');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.downloadBackupFile = function() {
+      const payload = {
+        sistema: 'SAMU 192 Franca - Controle de Estoque',
+        exportadoEm: new Date().toISOString(),
+        users: loadUsersFromStorage(),
+        items: loadItemsFromStorage(),
+        movements: loadMovsFromStorage()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_SAMU192_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup baixado com sucesso!', 'success');
+    };
+
+    window.restoreBackupFile = function() {
+      const input = document.getElementById('backup-file-input');
+      if (!input.files || !input.files[0]) {
+        showToast('Selecione um arquivo .json primeiro.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          if (!Array.isArray(data.items) || !Array.isArray(data.users)) {
+            throw new Error('Arquivo de backup inválido.');
+          }
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(data.users));
+          localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(sortItemsAlphabetically(data.items)));
+          localStorage.setItem(STORAGE_KEYS.MOVS, JSON.stringify(data.movements || []));
+          closeBackupModal();
+          showToast('Backup restaurado com sucesso! Recarregando...', 'success');
+          setTimeout(() => location.reload(), 900);
+        } catch (err) {
+          showToast('Erro ao restaurar backup: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(input.files[0]);
+    };
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        error: 'bg-[#C8102E] text-white border-rose-400',
+        info: 'bg-[#0F2942] text-white border-blue-400'
+      };
+      toast.className = `px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
     // Inicialização automática da sessão ao carregar a página
     (function bootstrapApp() {
       const savedSessionUid = localStorage.getItem(STORAGE_KEYS.SESSION);
